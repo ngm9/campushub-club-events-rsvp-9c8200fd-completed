@@ -28,6 +28,9 @@ export default function App() {
       if (!res.ok) {
         const body = await res.json();
         setError(body.error || 'RSVP failed.');
+        if(res.status === 409) {
+          setEvents(events.map((e) => e.id === id ? { ...e, attendees: e.capacity } : e));
+        }
         return;
       }
       const updatedEvent = await res.json();
